@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarera · Acceso a Datos 26-27</title>
+  <meta name="description" content="Demo estática de las prácticas de Spring Boot y Thymeleaf del repositorio Tarera.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">T</span>
+        <span>Tarera<small>Acceso a Datos 26-27</small></span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="pruebas.html">/pruebas</a>
+        <a href="contacto.html">/contacto</a>
+        <a href="https://github.com/alejandroacostadam-droid/Tarera" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <span class="badge"><span class="dot"></span>Demo estática · GitHub Pages</span>
+      <h1>Prácticas de <span class="gradient">Spring Boot</span><br>convertidas en web.</h1>
+      <p class="lead">
+        Este repositorio contiene una aplicación Java con Spring Boot y Thymeleaf.
+        GitHub Pages no puede ejecutar servidores Java, así que aquí tienes una
+        réplica estática de las vistas: el mismo HTML que generaría la aplicación,
+        lista para navegar sin instalar nada.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="pruebas.html">Ver /pruebas →</a>
+        <a class="btn" href="contacto.html">Ver /contacto</a>
+        <a class="btn" href="https://github.com/alejandroacostadam-droid/Tarera" target="_blank" rel="noopener">Código fuente</a>
+      </div>
+      <div class="chips">
+        <span class="chip">Java 25</span>
+        <span class="chip">Spring Boot 4.1.1</span>
+        <span class="chip">Thymeleaf</span>
+        <span class="chip">Maven</span>
+        <span class="chip">Sin dependencias</span>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Rutas</span>
+          <h2>Las dos pantallas del proyecto</h2>
+          <p>Cada tarjeta reproduce lo que devuelve el controlador de Spring MVC.</p>
+        </div>
+        <div class="grid grid-2">
+          <a class="card card-link" href="pruebas.html">
+            <span class="route">GET /pruebas</span>
+            <h3>Saludo con modelo</h3>
+            <p>
+              El controlador añade tres atributos al modelo (<code>title</code>,
+              <code>nombre</code> y <code>apellido</code>) y Thymeleaf los pinta
+              en la plantilla <code>pruebas.html</code>.
+            </p>
+            <span class="arrow">Abrir la vista →</span>
+          </a>
+          <a class="card card-link" href="contacto.html">
+            <span class="route">GET /contacto</span>
+            <h3>Mensaje desde Spring MVC</h3>
+            <p>
+              Una segunda práctica que envía el atributo <code>mensaje</code> a
+              la plantilla <code>contacto.html</code>.
+            </p>
+            <span class="arrow">Abrir la vista →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Bajo el capó</span>
+          <h2>Cómo lo genera Spring</h2>
+          <p>El mismo contenido de esta web sale de estos controladores y plantillas.</p>
+        </div>
+        <div class="grid grid-2">
+          <div class="card">
+            <span class="code-label">UserController.java</span>
+            <pre class="code"><code><span class="c-key">@Controller</span>
+<span class="c-key">public class</span> UserController {
+
+  <span class="c-key">@GetMapping</span>(<span class="c-str">"/pruebas"</span>)
+  <span class="c-key">public</span> String pruebas(Model model) {
+    model.addAttribute(<span class="c-str">"title"</span>, <span class="c-str">"Título"</span>);
+    model.addAttribute(<span class="c-str">"nombre"</span>, <span class="c-str">"Pepe"</span>);
+    model.addAttribute(<span class="c-str">"apellido"</span>, <span class="c-str">"Gomez"</span>);
+    <span class="c-key">return</span> <span class="c-str">"pruebas"</span>;
+  }
+}</code></pre>
+          </div>
+          <div class="card">
+            <span class="code-label">pruebas.html (Thymeleaf)</span>
+            <pre class="code"><code>&lt;<span class="c-tag">h1</span> th:text=<span class="c-str">"${title}"</span>&gt;TEXTO&lt;/<span class="c-tag">h1</span>&gt;
+&lt;<span class="c-tag">h2</span> th:text=<span class="c-str">"${nombre}"</span>&gt;&lt;/<span class="c-tag">h2</span>&gt;
+&lt;<span class="c-tag">h3</span> th:text=<span class="c-str">"${apellido}"</span>&gt;&lt;/<span class="c-tag">h3</span>&gt;
+
+<span class="c-com">&lt;!-- Resultado en el navegador --&gt;</span>
+&lt;<span class="c-tag">h1</span>&gt;Título&lt;/<span class="c-tag">h1</span>&gt;
+&lt;<span class="c-tag">h2</span>&gt;Pepe&lt;/<span class="c-tag">h2</span>&gt;
+&lt;<span class="c-tag">h3</span>&gt;Gomez&lt;/<span class="c-tag">h3</span>&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="grid grid-2">
+          <div>
+            <div class="section-head">
+              <span class="eyebrow">En local</span>
+              <h2>Ejecutar la app real</h2>
+              <p>La versión Java sigue disponible en el repositorio.</p>
+            </div>
+            <pre class="code"><code><span class="c-com"># Desde la raíz del repositorio</span>
+<span class="c-key">cd</span> <span class="c-str">"Acceso a datos 26-27/demo"</span>
+
+<span class="c-com"># Windows</span>
+mvnw.cmd spring-boot:run
+
+<span class="c-com"># macOS / Linux</span>
+./mvnw spring-boot:run</code></pre>
+            <p class="lead" style="font-size:0.92rem;margin-top:16px">
+              Después abre
+              <a href="http://localhost:8080/pruebas" target="_blank" rel="noopener">localhost:8080/pruebas</a>
+              o
+              <a href="http://localhost:8080/contacto" target="_blank" rel="noopener">localhost:8080/contacto</a>.
+            </p>
+          </div>
+          <div class="card">
+            <span class="code-label">Por qué una demo estática</span>
+            <h3>GitHub Pages solo sirve archivos</h3>
+            <p style="margin-top:10px">
+              Pages aloja HTML, CSS y JavaScript; no arranca procesos ni ejecuta Java.
+              Por eso esta carpeta <code>docs/</code> contiene una versión navegable
+              del resultado, mientras el proyecto Maven permanece intacto para
+              trabajarlo en clase o en local.
+            </p>
+            <div class="chips">
+              <span class="chip">HTML</span>
+              <span class="chip">CSS</span>
+              <span class="chip">Cero JavaScript</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Tarera · Acceso a Datos 26-27 · Demo estática</span>
+      <span>
+        <a href="https://github.com/alejandroacostadam-droid/Tarera" target="_blank" rel="noopener">Repositorio</a>
+        ·
+        <a href="https://github.com/alejandroacostadam-droid/Tarera/blob/main/LICENSE" target="_blank" rel="noopener">Unlicense</a>
+      </span>
+    </div>
+  </footer>
+
+</body>
+</html>

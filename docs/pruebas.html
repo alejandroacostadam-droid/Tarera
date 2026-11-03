@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>/pruebas · Tarera</title>
+  <meta name="description" content="Réplica estática de la vista /pruebas generada con Spring Boot y Thymeleaf.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">T</span>
+        <span>Tarera<small>Acceso a Datos 26-27</small></span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="pruebas.html" aria-current="page">/pruebas</a>
+        <a href="contacto.html">/contacto</a>
+        <a href="https://github.com/alejandroacostadam-droid/Tarera" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero" style="padding-bottom:36px">
+      <span class="badge"><span class="dot"></span>GET /pruebas</span>
+      <h1 style="font-size:clamp(2rem,4.5vw,2.9rem)">Saludo con <span class="gradient">modelo</span></h1>
+      <p class="lead">
+        Esto es lo que renderiza Thymeleaf cuando el controlador añade
+        <code>title</code>, <code>nombre</code> y <code>apellido</code> al modelo.
+      </p>
+    </div>
+
+    <div class="grid grid-2" style="align-items:start">
+      <div class="browser">
+        <div class="browser-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="browser-url">localhost:8080/pruebas</span>
+        </div>
+        <div class="browser-body">
+          <div class="browser-title">Título</div>
+          <p class="name">Pepe</p>
+          <p class="surname">Gomez</p>
+        </div>
+      </div>
+
+      <div class="grid" style="gap:18px">
+        <div class="card">
+          <span class="code-label">Modelo enviado a la plantilla</span>
+          <table>
+            <thead>
+              <tr><th>Atributo</th><th>Valor</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>title</code></td><td>Título</td></tr>
+              <tr><td><code>nombre</code></td><td>Pepe</td></tr>
+              <tr><td><code>apellido</code></td><td>Gomez</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <span class="code-label">UserController.java</span>
+          <pre class="code"><code><span class="c-key">@GetMapping</span>(<span class="c-str">"/pruebas"</span>)
+<span class="c-key">public</span> String pruebas(Model model) {
+  model.addAttribute(<span class="c-str">"title"</span>, <span class="c-str">"Título"</span>);
+  model.addAttribute(<span class="c-str">"nombre"</span>, <span class="c-str">"Pepe"</span>);
+  model.addAttribute(<span class="c-str">"apellido"</span>, <span class="c-str">"Gomez"</span>);
+  <span class="c-key">return</span> <span class="c-str">"pruebas"</span>;
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <section style="padding-top:36px">
+      <div class="note">
+        <p>
+          <strong>Nota:</strong> esta página es una réplica estática para GitHub Pages.
+          Para ver la versión real generada por el servidor, ejecuta el proyecto con
+          <code>mvnw.cmd spring-boot:run</code> y abre
+          <code>http://localhost:8080/pruebas</code>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Tarera · Acceso a Datos 26-27 · Demo estática</span>
+      <span>
+        <a href="index.html">Inicio</a>
+        ·
+        <a href="https://github.com/alejandroacostadam-droid/Tarera" target="_blank" rel="noopener">Repositorio</a>
+      </span>
+    </div>
+  </footer>
+
+</body>
+</html>
